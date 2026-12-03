@@ -1,1 +1,22 @@
 
+stateDiagram-v2
+    [*] --> Submitted
+
+    Submitted --> Triaged: Report reviewed
+    Triaged --> Rejected: Invalid or duplicate
+    Triaged --> Assigned: Assigned to team or inspector
+
+    Assigned --> InProgress: Work or inspection started
+    InProgress --> Resolved: Issue resolved
+    InProgress --> FineIssued: Violation confirmed and fine issued
+    InProgress --> Closed: Unfounded complaint
+
+    Resolved --> Closed: Complaint completed
+    FineIssued --> Closed: Fine process completed
+
+    Submitted --> Escalated: Urgent complaint unassigned for 15 minutes
+    Escalated --> Assigned: Administrator or manager assigns complaint
+
+    Rejected --> [*]
+    Closed --> [*]
+
