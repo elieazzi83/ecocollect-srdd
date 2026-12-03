@@ -1,1 +1,51 @@
 
+flowchart LR
+    Resident([Resident])
+    Driver([Truck Driver])
+    Dispatcher([Dispatcher])
+    Inspector([Environmental Inspector])
+    Manager([Municipal Manager])
+    Admin([Administrator])
+
+    subgraph EcoCollect["EcoCollect System"]
+        UC1([Register and Sign In])
+        UC2([Report Overflowing Bin])
+        UC3([Report Illegal Dumping])
+        UC4([Request Large Item Pickup])
+        UC5([Track Report Status])
+        UC6([View Assigned Route])
+        UC7([Confirm Pickup])
+        UC8([Report Collection Problem])
+        UC9([Plan Daily Routes])
+        UC10([Manage Complaints])
+        UC11([Insert Urgent Stop])
+        UC12([Inspect Violation])
+        UC13([Issue Fine])
+        UC14([View Performance Dashboard])
+        UC15([Manage Users and System Data])
+    end
+
+    Resident --> UC1
+    Resident --> UC2
+    Resident --> UC3
+    Resident --> UC4
+    Resident --> UC5
+
+    Driver --> UC6
+    Driver --> UC7
+    Driver --> UC8
+
+    Dispatcher --> UC9
+    Dispatcher --> UC10
+    Dispatcher --> UC11
+
+    Inspector --> UC10
+    Inspector --> UC12
+    Inspector --> UC13
+
+    Manager --> UC14
+    Manager --> UC9
+
+    Admin --> UC1
+    Admin --> UC15
+
