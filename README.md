@@ -1,97 +1,47 @@
-# ecocollect-srdd
-# EcoCollect – Waste Collection Management System
+# EcoCollect – Smart Recycling and Waste Management System
 
 ## Project Overview
 
-EcoCollect is a proposed waste collection management system designed for Lebanese municipalities.
+EcoCollect is a smart recycling and waste management project designed to encourage responsible waste disposal and improve recycling practices.
 
-The system aims to improve waste collection by connecting residents, truck drivers, dispatchers, environmental inspectors, municipal managers and administrators through one platform.
+The project focuses on providing an organized approach to waste collection, recycling awareness, and environmental sustainability.
 
-Instead of relying only on fixed collection routes, EcoCollect supports demand-based collection using bin status and resident reports.
+## Project Objectives
 
-## Main Objectives
+- Encourage proper waste separation and recycling.
+- Promote environmental awareness.
+- Improve waste collection and management practices.
+- Explore how technology can support sustainable communities.
 
-- Allow residents to report overflowing bins and illegal dumping.
-- Allow residents to request large-item pickups.
-- Help dispatchers monitor bin status and plan daily truck routes.
-- Allow drivers to follow assigned routes and confirm pickups.
-- Track complaints from submission to resolution.
-- Allow environmental inspectors to record findings and issue fines when appropriate.
-- Provide municipal managers with dashboards about waste collection, complaints and fleet performance.
+## Project Documentation
 
-## Main Stakeholders
+The complete System Requirements Definition Document (SRDD) is available below:
 
-- Residents
-- Truck Drivers
-- Dispatchers
-- Environmental Inspectors
-- Municipal Managers
-- Administrators
+[View SRDD Documentation](docs/SRDD.pdf)
 
-## Development Methodology
+## Project Scope
 
-The project follows an Agile approach using the Scrum framework.
+The project focuses on identifying system requirements, defining the expected functionalities, and documenting the design and development considerations of the proposed EcoCollect system.
 
-The planned sprint duration is two weeks. The team uses sprint planning, daily stand-ups, sprint reviews and retrospectives.
+## Project Status
+
+Project documentation has been uploaded to the repository. Further development and implementation activities will follow.
 
 ## Repository Structure
 
 ```text
 ecocollect-srdd/
 │
-├── README.md
-│
 ├── docs/
-│   ├── SRDD.pdf
-│   └── SRDD.md
+│   └── SRDD.pdf
 │
-├── diagrams/
-│   ├── usecase.drawio
-│   ├── activity-complaint.drawio
-│   ├── activity-route-planning.drawio
-│   ├── sequence-report-dumping.drawio
-│   ├── sequence-execute-route.drawio
-│   ├── state-complaint.drawio
-│   ├── class-domain.drawio
-│   ├── class-patterns.drawio
-│   └── architecture.drawio
-│
-├── elicitation/
-│   ├── questionnaire/
-│   └── interview-notes/
-│
-└── backlog/
-    ├── product-backlog
-    └── sprint-plans/
+└── README.md
 ```
 
-## Group Members
+## Author
 
-| Member | Main Contribution |
-|---|---|
-| Elie Azzi | Sections 4.1–4.4, Product Backlog (4.7), README and repository management |
-| [Member 2 – Full Name] | Sections 4.5–4.6, Use Cases (4.8), Validation (4.13), interviews and questionnaire |
-| [Member 3 – Full Name, if applicable] | UML Diagrams (4.9), Design Principles and Patterns (4.10–4.11), Architecture (4.12) |
+**Elie Azzi**
 
-## Course Information
+## Academic Project
 
-- Course: CSC455 – Software Engineering
-- University: Holy Spirit University of Kaslik (USEK)
-- Semester: Fall 2026
-- Instructor: Dr. Elie Chicha
-
-## Version Control Workflow
-
-The project is managed using Git and GitHub.
-
-- The `main` branch contains the latest reviewed version of the project.
-- Team members use separate feature branches to work on their assigned tasks.
-- Changes are submitted through pull requests and reviewed before being merged into `main`.
-- Commit messages describe the changes made.
-- Project milestones are recorded using Git tags.
-
-## Project Status
-
-This repository contains the project's requirements and design documentation. It is intended to support the future implementation of EcoCollect.
-
-
+Software Requirements and Design Documentation
