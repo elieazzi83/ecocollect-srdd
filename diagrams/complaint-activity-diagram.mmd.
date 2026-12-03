@@ -1,0 +1,26 @@
+
+flowchart TD
+    A([Start]) --> B[Resident submits complaint]
+    B --> C[System records complaint details]
+    C --> D{Is the report valid?}
+    D -- No --> E[Reject report and provide reason]
+    E --> Z([End])
+    D -- Yes --> F[Classify complaint priority]
+    F --> G{Is it urgent?}
+    G -- Yes --> H[Notify dispatcher]
+    G -- No --> I[Add complaint to normal queue]
+    H --> J[Dispatcher reviews complaint]
+    I --> J
+    J --> K{Assign to inspector or collection team?}
+    K -- Inspector --> L[Inspector investigates complaint]
+    K -- Collection Team --> M[Add complaint to collection route]
+    L --> N{Violation confirmed?}
+    N -- Yes --> O[Record findings and issue fine]
+    N -- No --> P[Close as unfounded with reason]
+    O --> Q[Update complaint status]
+    P --> Q
+    M --> R[Driver completes required action]
+    R --> Q
+    Q --> S[Notify resident of status]
+    S --> Z([End])
+

@@ -1,0 +1,43 @@
+
+sequenceDiagram
+    actor Driver
+    participant App as Driver Application
+    participant System as EcoCollect System
+    participant Database as Database
+    participant Dispatcher
+
+    Driver->>App: Open assigned route
+    App->>System: Request route details
+    System->>Database: Retrieve assigned route and stops
+    Database-->>System: Return route information
+    System-->>App: Display ordered stops
+    App-->>Driver: Show route and stop details
+
+    loop For each assigned stop
+        Driver->>App: Open stop details
+        Driver->>App: Confirm pickup
+        App->>System: Submit pickup confirmation
+        System->>Database: Save pickup record
+        Database-->>System: Confirm saved record
+        System->>Database: Update bin status to Normal
+        System-->>App: Confirm successful pickup
+        App-->>Driver: Display updated stop status
+    end
+
+    opt Problem at a stop
+        Driver->>App: Report collection problem
+        App->>System: Submit problem details
+        System->>Database: Save problem report
+        System->>Dispatcher: Notify dispatcher
+        Dispatcher-->>System: Review problem
+        System-->>App: Return update
+        App-->>Driver: Display response
+    end
+
+    Driver->>App: Close route
+    App->>System: Submit route completion
+    System->>Database: Update route status
+    Database-->>System: Confirm update
+    System-->>App: Confirm route closed
+    App-->>Driver: Display completion message
+

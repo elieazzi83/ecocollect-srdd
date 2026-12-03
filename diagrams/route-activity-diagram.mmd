@@ -1,0 +1,23 @@
+
+flowchart TD
+    A([Start]) --> B[Dispatcher opens route planning]
+    B --> C[System retrieves bin statuses]
+    C --> D[System retrieves truck capacity and driver shifts]
+    D --> E[System proposes daily routes]
+    E --> F{Do routes respect all constraints?}
+    F -- No --> G[Adjust route proposals]
+    G --> E
+    F -- Yes --> H[Dispatcher reviews proposed routes]
+    H --> I{Approve routes?}
+    I -- No --> J[Dispatcher edits routes]
+    J --> H
+    I -- Yes --> K[Publish approved routes]
+    K --> L[Driver views assigned route]
+    L --> M[Driver travels through ordered stops]
+    M --> N[Driver confirms pickup]
+    N --> O{Are there remaining stops?}
+    O -- Yes --> M
+    O -- No --> P[Driver closes route]
+    P --> Q[System updates collection records]
+    Q --> R([End])
+
