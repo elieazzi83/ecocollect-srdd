@@ -1,1 +1,28 @@
 
+sequenceDiagram
+    actor Resident
+    participant App as EcoCollect App
+    participant System as EcoCollect System
+    participant Storage as File Storage
+    participant Notification as Notification Service
+
+    Resident->>App: Select Report Illegal Dumping
+    App->>Resident: Request description, photo and location
+    Resident->>App: Submit report details
+    App->>System: Send complaint information
+    System->>System: Validate required information
+
+    alt Information is incomplete
+        System-->>App: Return validation error
+        App-->>Resident: Display missing information
+    else Information is valid
+        System->>Storage: Store uploaded photograph
+        Storage-->>System: Confirm file storage
+        System->>System: Create complaint record
+        System->>System: Set status to Submitted
+        System->>Notification: Send confirmation notification
+        Notification-->>Resident: Report received
+        System-->>App: Return complaint reference and status
+        App-->>Resident: Display submission confirmation
+    end
+
